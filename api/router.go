@@ -375,6 +375,12 @@ func apiSettingsGet(c *gin.Context) {
 		"webhook_template_check_wechat":   webhookTemplateCheckWechat,
 		"webhook_template_check_dingtalk": webhookTemplateCheckDingtalk,
 		"webhook_template_check_feishu":   webhookTemplateCheckFeishu,
+		"wecom_corpid":                 db.GetSetting("wecom_corpid", ""),
+		"wecom_corpsecret":             db.GetSetting("wecom_corpsecret", ""),
+		"wecom_agentid":                db.GetSetting("wecom_agentid", ""),
+		"notify_targets":               service.LoadNotifyTargets(),
+		"source_link_mode":             db.GetSetting("source_link_mode", dockerclient.SourceModeRelease),
+		"tag_lookup_enabled":           db.GetSetting("tag_lookup_enabled", "true") == "true",
 	})
 }
 
