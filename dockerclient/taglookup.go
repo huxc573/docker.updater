@@ -25,7 +25,8 @@ const tagLookupMaxCandidates = 20
 // 把那个 tag 当版本号。这是镜像本身没写 version label 时的最后一级兜底。
 //
 // 前提：该镜像源必须真的代理 /v2/<repo>/tags/list。
-// 实测（N51）：docker.1ms.run、hub.rat.dev 支持；docker.m.daocloud.io 会 403 / 返回空。
+// 实测（飞牛 OS x86，应用同款 go-containerregistry 代码）：docker.1ms.run、hub.rat.dev 支持；
+// docker.m.daocloud.io 会 403 / 返回空。
 //
 // 成本：1 次 tags/list + 最多 20 次并发 HEAD，通常 0.5~1.5 秒；建议调用方按 digest 缓存结果。
 func LookupVersionByTag(ctx context.Context, imageName, manifestDigest string, extraMirrors []string) string {

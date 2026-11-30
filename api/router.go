@@ -104,6 +104,7 @@ func InitRoutes(r *gin.Engine) {
 		api.GET("/update/:name", apiUpdate)
 		api.GET("/settings", apiSettingsGet)
 		api.POST("/settings", apiSettingsPost)
+		api.POST("/settings/mirrors/probe", apiMirrorProbe)
 		api.POST("/defer/:name", apiDefer)
 		api.POST("/undefer/:name", apiUndefer)
 		api.GET("/container/:name/logs", apiContainerLogs)
@@ -284,6 +285,23 @@ func serveTaskLogSSE(c *gin.Context, taskType service.TaskType, targetImage stri
 func apiUpdate(c *gin.Context) {
 	targetImage := c.Query("target_image")
 	serveTaskLogSSE(c, service.TaskUpdate, targetImage)
+}
+
+// apiMirrorProbe 探测镜像加速源可用性：并发对每个源发一次清单 HEAD，只回结果不落库
+func apiMirrorProbe(c *gin.Context) {
+	var body struct {
+		Kind string   `json:"kind"`
+		URLs []string `json:"urls"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil || len(body.URLs) == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "缺少待探测的镜像源地址"})
+		return
+	}
+	if body.Kind == "" {
+		body.Kind = "dockerhub"
+	}
+	results := dockerclient.ProbeMirrors(c.Request.Context(), body.URLs, body.Kind)
+	c.JSON(http.StatusOK, gin.H{"results": results})
 }
 
 // apiSettingsGet 获取全局配置

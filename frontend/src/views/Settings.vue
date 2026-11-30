@@ -731,7 +731,7 @@ const mirrorTestError = ref<string>('')
 // 添加前先测连通性：默认开，记住上次选择
 const testMirrorBeforeAdd = ref<boolean>(localStorage.getItem('wb_mirror_test_before_add') !== 'false')
 
-// 2026-10-31 用**应用同款代码**（go-containerregistry + docker UA）在 N51 上实测：
+// 2026-10-31 用应用同款代码（go-containerregistry + docker UA）在飞牛 OS x86 实机实测：
 // 点「一键添加」时会再实时测一遍，这里只放基准清单。
 // 原版自带 4 个 DockerHub 源里 atomhub(404)、fxxk.dedyn.io(超时) 已失效，hub.rat.dev 会 401（跳到 1ms.run 后 token 失效）。
 const recommendedDockerhubMirrors = [
